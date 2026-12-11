@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Organisasi &amp; Ekstrakurikuler | SMK HARAPAN BANGSA</title>
+  <meta name="description"
+    content="Portal Sistem Informasi Resmi Organisasi Siswa dan Ekstrakurikuler SMK Harapan Bangsa. Temukan wadah bakat, kepemimpinan, jadwal latihan, dan guru pembina." />
+  <link rel="icon" type="image/png" href="LOGO SMK HARAPAN BANGSA.png" />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            navy: {
+              950: '#080D1A',
+              900: '#0F172A',
+              800: '#1E293B'
+            },
+            royal: {
+              700: '#1D4ED8',
+              800: '#1E3A8A',
+              900: '#172554'
+            },
+            gold: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706'
+            },
+            energi: {
+              500: '#F97316',
+              600: '#EA580C'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Prevent flash of incorrect theme before paint -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('smkhb_theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        // Ignore storage access errors
+      }
+    })();
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    }
+
+    /* Subtle engineering grid background for SMK Tech & Energi feel */
+    .tech-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Hide scrollbar cleanly on horizontal pill strip if needed */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth modal pop-in animation */
+    @keyframes modalSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-modal-in {
+      animation: modalSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-slate-50 text-slate-800 dark:bg-[#0F172A] dark:text-slate-100 antialiased transition-colors duration-300 selection:bg-amber-400 selection:text-slate-900">
+
+  <!-- =========================================================
+       STICKY NAVBAR
+  ========================================================== -->
+  <header
+    class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/90 bg-white/90 dark:bg-[#0F172A]/90 backdrop-blur-md transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 sm:h-[72px] items-center justify-between gap-4">
+        <!-- Brand Logo -->
+        <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+          <img src="LOGO SMK HARAPAN BANGSA.png" alt="Logo SMK Harapan Bangsa"
+            class="h-10 sm:h-11 w-auto shrink-0 object-contain group-hover:scale-105 transition-transform" />
+          <div class="leading-tight">
+            <span class="block text-sm sm:text-base font-extrabold tracking-tight text-[#0F172A] dark:text-white">
+              SMK HARAPAN BANGSA
+            </span>
+            <span class="block text-[11px] sm:text-xs font-medium text-slate-500 dark:text-amber-400/90">
+              Portal Organisasi &amp; Ekstrakurikuler
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation + Actions -->
+        <div class="flex items-center gap-2 sm:gap-4">
+          <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1">
+            <a href="#beranda"
+              class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#1E3A8A] hover:bg-slate-100 dark:text-slate-200 dark:hover:text-amber-400 dark:hover:bg-slate-800/80 transition-colors">
+              Beranda
+            </a>
+            <a href="#katalog"
+              class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#1E3A8A] hover:bg-slate-100 dark:text-slate-200 dark:hover:text-amber-400 dark:hover:bg-slate-800/80 transition-colors">
+              Katalog
+            </a>
+            <a href="#alur-info"
+              class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#1E3A8A] hover:bg-slate-100 dark:text-slate-200 dark:hover:text-amber-400 dark:hover:bg-slate-800/80 transition-colors">
+              Alur Info
+            </a>
+          </nav>
+
+          <!-- Dark Mode Toggle Button -->
+          <button id="theme-toggle" type="button" aria-label="Ubah Tema Tampilan" title="Ubah Light / Dark Mode"
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/90 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-amber-400 hover:border-amber-500/60 hover:bg-amber-50 dark:hover:bg-slate-700 transition-all focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+            <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+            <span id="theme-label" class="hidden sm:inline">Mode Gelap</span>
+          </button>
+
+          <!-- Mobile Nav Toggle -->
+          <button id="mobile-menu-btn" type="button" aria-label="Buka Menu Navigasi" aria-expanded="false"
+            class="md:hidden inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <nav class="flex flex-col gap-1">
+          <a href="#beranda"
+            class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+            Beranda
+          </a>
+          <a href="#katalog"
+            class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+            Katalog
+          </a>
+          <a href="#alur-info"
+            class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+            Alur Info
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO BANNER
+    ========================================================== -->
+    <section id="beranda"
+      class="relative overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#172554] to-[#1E3A8A] text-white">
+      <!-- Decorative Tech Grid & Glow Orbs -->
+      <div class="absolute inset-0 tech-grid-bg opacity-60 pointer-events-none"></div>
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#F59E0B]/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-32 -left-20 w-96 h-96 rounded-full bg-[#F97316]/15 blur-3xl pointer-events-none">
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div class="max-w-4xl mx-auto text-center">
+          <!-- Official Pill Badge -->
+          <div
+            class="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-amber-300 mb-6 backdrop-blur-sm">
+            <span class="h-2 w-2 rounded-full bg-[#F97316] animate-pulse"></span>
+            Portal Resmi Kesiswaan &bull; Tahun Ajaran 2026
+          </div>
+
+          <!-- Main Headline -->
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
+            Temukan Wadah
+            <span class="bg-gradient-to-r from-[#F59E0B] via-amber-300 to-[#F97316] bg-clip-text text-transparent">
+              Bakat, Kepemimpinan, &amp; Prestasimu
+            </span>
+            di SMK Harapan Bangsa
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="mt-5 text-base sm:text-lg text-slate-200/90 max-w-2xl mx-auto leading-relaxed">
+            Jelajahi 14 organisasi siswa dan ekstrakurikuler unggulan untuk mengasah karakter, keterampilan vokasi,
+            kreativitas seni, hingga mental juara siap kerja.
+          </p>
+
+          <!-- Primary CTA -->
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <a href="#katalog"
+              class="inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#F97316] px-6 py-3.5 text-sm sm:text-base font-bold text-slate-950 shadow-lg shadow-orange-500/25 hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 transition-all">
+              <span>Jelajahi Organisasi &amp; Ekskul</span>
+              <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
+            </a>
+            <a href="#alur-info"
+              class="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3.5 text-sm sm:text-base font-semibold text-white hover:bg-white/20 transition-all backdrop-blur-sm">
+              <i data-lucide="compass" class="w-4 h-4 text-amber-300"></i>
+              <span>Cara Bergabung</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3 Stat Boxes -->
+        <div class="mt-12 sm:mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto">
+          <div
+            class="rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md p-5 sm:p-6 text-center hover:border-amber-400/50 transition-colors">
+            <div
+              class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/20 text-amber-300">
+              <i data-lucide="landmark" class="w-5 h-5"></i>
+            </div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-white">6 Organisasi Siswa</p>
+            <p class="mt-1 text-xs sm:text-sm font-medium text-slate-200/80">Wadah Kepemimpinan Resmi</p>
+          </div>
+
+          <div
+            class="rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md p-5 sm:p-6 text-center hover:border-amber-400/50 transition-colors">
+            <div
+              class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/20 text-orange-300">
+              <i data-lucide="flame" class="w-5 h-5"></i>
+            </div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-white">8 Ekstrakurikuler</p>
+            <p class="mt-1 text-xs sm:text-sm font-medium text-slate-200/80">Minat, Olahraga &amp; Teknologi</p>
+          </div>
+
+          <div
+            class="rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md p-5 sm:p-6 text-center hover:border-amber-400/50 transition-colors">
+            <div
+              class="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400/20 text-amber-300">
+              <i data-lucide="zap" class="w-5 h-5"></i>
+            </div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-amber-400">100% Aktif Berkarya</p>
+            <p class="mt-1 text-xs sm:text-sm font-medium text-slate-200/80">Pembinaan Terarah &amp; Konsisten</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         KATALOG SECTION: PENCARIAN, FILTER GANDA & GRID KARTU
+    ========================================================== -->
+    <section id="katalog" class="py-12 sm:py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span
+              class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#F97316] dark:text-amber-400">
+              <i data-lucide="layout-grid" class="w-4 h-4"></i>
+              Direktori Kesiswaan
+            </span>
+            <h2 class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
+              Katalog Organisasi &amp; Ekstrakurikuler
+            </h2>
+            <p class="mt-1 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+              Cari berdasarkan nama kegiatan, hari latihan, bidang minat, atau nama guru pembina.
+            </p>
+          </div>
+          <div
+            class="text-sm font-semibold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 px-4 py-2 rounded-xl self-start md:self-auto shadow-sm">
+            Menampilkan <span id="result-count" class="text-[#1E3A8A] dark:text-amber-400 font-extrabold">14</span> dari
+            14 kegiatan
+          </div>
+        </div>
+
+        <!-- Dual Search & Filter Panel -->
+        <div
+          class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-4 sm:p-6 shadow-sm mb-8 space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- a. Search Bar -->
+            <div class="lg:col-span-8 relative">
+              <label for="search-input" class="sr-only">Cari organisasi atau ekstrakurikuler</label>
+              <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                <i data-lucide="search" class="w-5 h-5"></i>
+              </div>
+              <input id="search-input" type="text" placeholder="Cari nama, deskripsi, hari (mis. Rabu), atau pembina..."
+                class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 pl-11 pr-10 py-3 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:border-[#1E3A8A] dark:focus:border-amber-400 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/20 dark:focus:ring-amber-400/20 transition-all" />
+              <button id="clear-search-btn" type="button" aria-label="Hapus pencarian"
+                class="hidden absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- c. Day Filter Dropdown -->
+            <div class="lg:col-span-4 relative">
+              <label for="day-filter" class="sr-only">Filter berdasarkan hari</label>
+              <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                <i data-lucide="calendar-days" class="w-5 h-5"></i>
+              </div>
+              <select id="day-filter"
+                class="w-full appearance-none rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 pl-11 pr-10 py-3 text-sm font-semibold text-slate-700 dark:text-slate-100 focus:border-[#1E3A8A] dark:focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/20 dark:focus:ring-amber-400/20 transition-all cursor-pointer">
+                <option value="ALL">Semua Hari</option>
+                <option value="Senin">Senin</option>
+                <option value="Selasa">Selasa</option>
+                <option value="Rabu">Rabu</option>
+                <option value="Kamis">Kamis</option>
+                <option value="Jumat">Jumat</option>
+                <option value="Sabtu">Sabtu</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400">
+                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- b. Category Filter Pill Buttons -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1" role="tablist"
+            aria-label="Filter Kategori">
+            <button type="button" data-category="ALL"
+              class="filter-pill shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-all">
+              Semua (14)
+            </button>
+            <button type="button" data-category="ORGANISASI"
+              class="filter-pill shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-all">
+              Organisasi (6)
+            </button>
+            <button type="button" data-category="EKSTRAKURIKULER"
+              class="filter-pill shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-all">
+              Ekstrakurikuler (8)
+            </button>
+            <button type="button" data-category="Olahraga"
+              class="filter-pill shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-all">
+              Olahraga
+            </button>
+            <button type="button" data-category="Seni & Musik"
+              class="filter-pill shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-all">
+              Seni &amp; Musik
+            </button>
+            <button type="button" data-category="Teknologi & Bahasa"
+              class="filter-pill shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-all">
+              Teknologi &amp; Bahasa
+            </button>
+          </div>
+        </div>
+
+        <!-- Catalog Card Grid (1 col HP, 2 col Tablet, 3 col Desktop) -->
+        <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Cards injected dynamically by app.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state"
+          class="hidden rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/60 py-14 px-6 text-center">
+          <div
+            class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-50 dark:bg-amber-500/10 text-[#F59E0B] mb-4">
+            <i data-lucide="search-x" class="w-8 h-8"></i>
+          </div>
+          <h3 class="text-lg font-bold text-[#0F172A] dark:text-white">
+            Kegiatan Tidak Ditemukan
+          </h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto">
+            Maaf, tidak ada organisasi atau ekstrakurikuler yang cocok dengan kata kunci atau filter hari yang kamu
+            pilih.
+          </p>
+          <button id="reset-filter-btn" type="button"
+            class="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#1E3A8A] hover:bg-blue-800 dark:bg-amber-500 dark:hover:bg-amber-400 px-5 py-2.5 text-sm font-bold text-white dark:text-slate-950 shadow-sm transition-colors">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>Reset Filter</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ALUR INFO / PANDUAN SINGKAT (3 LANGKAH MUDAH)
+    ========================================================== -->
+    <section id="alur-info"
+      class="py-14 sm:py-16 lg:py-20 bg-slate-100/80 dark:bg-slate-900/50 border-t border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <span
+            class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#F97316] dark:text-amber-400">
+            <i data-lucide="footprints" class="w-4 h-4"></i>
+            Panduan Siswa Baru &amp; Aktif
+          </span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
+            3 Langkah Mudah Mengikuti Kegiatan
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+            Siap berkembang di luar jam kelas? Ikuti alur resmi pendaftaran organisasi dan ekstrakurikuler berikut.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Step 1 -->
+          <div
+            class="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-sm hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between mb-5">
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#1E3A8A]/10 dark:bg-blue-500/20 text-[#1E3A8A] dark:text-blue-400">
+                <i data-lucide="search-check" class="w-6 h-6"></i>
+              </div>
+              <span class="text-3xl font-extrabold text-slate-200 dark:text-slate-800">01</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#0F172A] dark:text-white">
+              Eksplorasi Minat &amp; Jadwal
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Pelajari profil tiap organisasi dan ekstrakurikuler di katalog, lalu cocokkan hari latihannya agar tidak
+              berbenturan dengan jadwal belajarmu.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div
+            class="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-sm hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between mb-5">
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/15 text-[#D97706] dark:text-amber-400">
+                <i data-lucide="user-check" class="w-6 h-6"></i>
+              </div>
+              <span class="text-3xl font-extrabold text-slate-200 dark:text-slate-800">02</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#0F172A] dark:text-white">
+              Temui Pembina &amp; Hadiri Pertemuan
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Salin info jadwal dan nama guru pembina dari pop-up detail, lalu hadir langsung pada sesi pertemuan
+              perdana atau koordinasi di ruang pembina.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div
+            class="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-sm hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between mb-5">
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-500/15 text-[#F97316] dark:text-orange-400">
+                <i data-lucide="rocket" class="w-6 h-6"></i>
+              </div>
+              <span class="text-3xl font-extrabold text-slate-200 dark:text-slate-800">03</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#0F172A] dark:text-white">
+              Registrasi Resmi &amp; Berkarya
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Lengkapi formulir keanggotaan dari pengurus atau pembina, ikuti latihan secara konsisten, dan ukir
+              prestasi membanggakan bagi SMK Harapan Bangsa.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER RESMI
+  ========================================================== -->
+  <footer class="bg-[#0F172A] text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <img src="LOGO SMK HARAPAN BANGSA.png" alt="Logo SMK Harapan Bangsa"
+            class="h-10 sm:h-11 w-auto shrink-0 object-contain" />
+          <div>
+            <p class="text-base font-extrabold text-white tracking-tight">SMK HARAPAN BANGSA</p>
+            <p class="text-xs text-slate-400">Bidang Kesiswaan &bull; Portal Sistem Informasi Organisasi &amp;
+              Ekstrakurikuler</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-400">
+          <a href="#beranda" class="hover:text-amber-400 transition-colors">Beranda</a>
+          <span>&bull;</span>
+          <a href="#katalog" class="hover:text-amber-400 transition-colors">Katalog Kegiatan</a>
+          <span>&bull;</span>
+          <a href="#alur-info" class="hover:text-amber-400 transition-colors">Alur Pendaftaran</a>
+        </div>
+      </div>
+
+      <div
+        class="mt-8 pt-6 border-t border-slate-800/90 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p>&copy; Copyright 2026 SMK HARAPAN BANGSA. Seluruh Hak Cipta Dilindungi.</p>
+        <p class="text-amber-400/90 font-medium">Unggul dalam Vokasi, Tangguh dalam Prestasi</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL POP-UP DETAIL LENGKAP
+  ========================================================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog"
+    aria-modal="true" aria-labelledby="modal-title">
+    <!-- Backdrop -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Modal Panel -->
+    <div
+      class="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl animate-modal-in">
+      <!-- Top Header -->
+      <div
+        class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-5 sm:px-7 py-5">
+        <div class="flex items-start gap-3.5">
+          <div id="modal-icon-box"
+            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#1E3A8A]/10 text-[#1E3A8A] dark:bg-amber-400/15 dark:text-amber-400">
+            <!-- Icon injected dynamically -->
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5" id="modal-badges">
+              <!-- Badges injected dynamically -->
+            </div>
+            <h3 id="modal-title" class="text-lg sm:text-xl font-extrabold text-[#0F172A] dark:text-white leading-snug">
+              <!-- Title injected dynamically -->
+            </h3>
+          </div>
+        </div>
+
+        <button id="modal-close-btn" type="button" aria-label="Tutup modal detail"
+          class="rounded-xl p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-white transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Body Content -->
+      <div class="px-5 sm:px-7 py-6 space-y-6">
+        <!-- b. Apa yang Dilakukan di Dalamnya? -->
+        <div>
+          <h4
+            class="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#1E3A8A] dark:text-amber-400 mb-2">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            Apa yang Dilakukan di Dalamnya?
+          </h4>
+          <p id="modal-kegiatan" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            <!-- Activity description -->
+          </p>
+        </div>
+
+        <!-- c. Fungsi & Kelebihan Bergabung -->
+        <div>
+          <h4
+            class="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#F97316] dark:text-orange-400 mb-3">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            Fungsi &amp; Kelebihan Bergabung
+          </h4>
+          <ul id="modal-kelebihan" class="space-y-2.5">
+            <!-- Benefits list injected dynamically -->
+          </ul>
+        </div>
+
+        <!-- d. Kotak Info Resmi -->
+        <div
+          class="rounded-2xl border border-blue-200/80 dark:border-slate-700 bg-gradient-to-br from-slate-50 to-blue-50/70 dark:from-slate-800/80 dark:to-[#0F172A] p-4 sm:p-5 space-y-3.5">
+          <div
+            class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#1E3A8A] dark:text-amber-400">
+            <i data-lucide="badge-info" class="w-4 h-4"></i>
+            Informasi Resmi Sekolah
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex items-start gap-3">
+              <div
+                class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white dark:bg-slate-800 text-[#1E3A8A] dark:text-amber-400 shadow-sm">
+                <i data-lucide="user-check" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <span class="block text-xs font-medium text-slate-500 dark:text-slate-400">Guru Pembina</span>
+                <span id="modal-pembina" class="text-sm font-bold text-[#0F172A] dark:text-white"></span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div
+                class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white dark:bg-slate-800 text-[#F97316] dark:text-orange-400 shadow-sm">
+                <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <span class="block text-xs font-medium text-slate-500 dark:text-slate-400">Rincian Jadwal</span>
+                <span id="modal-jadwal"
+                  class="text-sm font-semibold text-slate-700 dark:text-slate-200 leading-snug block"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div
+        class="sticky bottom-0 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-md px-5 sm:px-7 py-4">
+        <button id="copy-info-btn" type="button"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#F97316] px-5 py-2.5 text-sm font-bold text-slate-950 shadow-md shadow-orange-500/20 hover:brightness-110 transition-all">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>Salin Info &amp; Jadwal</span>
+        </button>
+
+        <button id="modal-footer-close-btn" type="button"
+          class="inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-5 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+  ========================================================== -->
+  <div id="toast-notification" role="status" aria-live="polite"
+    class="pointer-events-none fixed bottom-6 right-6 z-[60] flex items-center gap-2.5 rounded-xl bg-[#0F172A] dark:bg-amber-500 px-4 py-3 text-sm font-bold text-white dark:text-slate-950 shadow-xl ring-1 ring-white/10 opacity-0 translate-y-4 transition-all duration-300">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400 dark:text-slate-950"></i>
+    <span id="toast-message">Berhasil disalin!</span>
+  </div>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Portal Data & App Logic -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
